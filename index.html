@@ -10,24 +10,132 @@
     
     <link rel="canonical" href="https://bsnlnanganallur.in/">
 
-    <!-- Local Business Schema Markup -->
+      <!-- Structured Data Markups -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "BSNL Fiber Nanganallur",
-      "image": "https://jtommnchn-lab.github.io/bsnl-logo.png",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Your Office Street Address",
-        "addressLocality": "Nanganallur, Chennai",
-        "addressRegion": "TN",
-        "postalCode": "600061",
-        "addressCountry": "IN"
-      },
-      "geo": { "@type": "GeoCoordinates", "latitude": 12.980331, "longitude": 80.188991 },
-      "url": "https://bsnlnanganallur.in",
-      "telephone": "+919447072230"
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "name": "BSNL Fiber Nanganallur",
+          "image": "https://jtommnchn-lab.github.io/bsnl-logo.png",
+          "url": "https://bsnlnanganallur.in",
+          "telephone": "+914422243143",
+          "priceRange": "₹499 - ₹4799",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "B3, Lakshmi Nagar Main Road",
+            "addressLocality": "Nanganallur, Chennai",
+            "addressRegion": "TN",
+            "postalCode": "600061",
+            "addressCountry": "IN"
+          },
+          "geo": { 
+            "@type": "GeoCoordinates", 
+            "latitude": 12.980331, 
+            "longitude": 80.188991 
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Nanganallur"
+            },
+            {
+              "@type": "City",
+              "name": "ThillaiGangaNagar"
+            },
+            {
+              "@type": "City",
+              "name": "Ullagaram"
+            },
+            {
+              "@type": "City",
+              "name": "Madipakkam"
+            }
+          ],
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:30",
+              "closes": "17:00",
+              "description": "Physical Office Visit"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "00:00",
+              "closes": "23:59",
+              "description": "24x7 Available for Calls and Messages"
+            }
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+919447072230",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Tamil"]
+          }
+        },
+        {
+          "@type": "Service",
+          "name": "BSNL Bharat Fiber Broadband",
+          "serviceType": "Fiber Broadband Internet",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "BSNL Fiber Nanganallur"
+          },
+          "description": "Ultra-fast fiber broadband plans up to 1 Gbps with unlimited data and free voice calls. Includes optional OTT bundles.",
+          "areaServed": "Chennai"
+        },
+        {
+          "@type": "Service",
+          "name": "BSNL IPTV & OTT Bundles",
+          "serviceType": "Television and Streaming Services",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "BSNL Fiber Nanganallur"
+          },
+          "description": "Add-on packages for live TV channels and premium OTT applications including JioHotstar, Zee5, Sony LIV, and more."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I check broadband availability in Nanganallur?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Send your street, apartment name, or Google Maps pin on WhatsApp to +91 9447072230. Our team checks fiber feasibility for your exact address before confirming installation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does installation take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Once fiber feasibility is confirmed, our engineers usually complete installation within 1 to 2 days, depending on building access."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are OTT apps really free with the plan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Select plans come with free OTT tokens. You can redeem these for apps like Jio Hotstar, Zee5, SonyLIV, and more at no extra cost."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the cheapest plan available?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Fibre Entry plan starts at just ₹999 for 3 months (Quarterly). It offers 25 Mbps speed and unlimited data, making it perfect for budget-conscious users."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
