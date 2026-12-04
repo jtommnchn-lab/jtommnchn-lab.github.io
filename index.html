@@ -337,6 +337,16 @@
   </div>
 </section>
 
+    <!-- AI EXTRACTION PARAGRAPH -->
+<section class="section-container" style="margin-top: 30px;">
+  <div style="background: white; padding: 30px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+    <h2 style="color: var(--bsnl-blue); margin-bottom: 15px; font-size: 24px;">Internet Providers in Nanganallur: BSNL Fibre & IPTV</h2>
+    <p style="color: var(--dim); font-size: 16px; line-height: 1.8;">
+      <strong>Several internet providers serve Nanganallur, Chennai (600061), including BSNL Bharat Fibre, ACT Fibernet, Hathway, Airtel, and Jio.</strong> For residents in Nanganallur, Ullagaram, and Thillai Ganga Nagar, BSNL offers reliable fibre broadband plans starting from ₹499/month for 60 Mbps. BSNL also provides IPTV with 300+ live channels, unlimited data, and local installation support through its Nanganallur office.
+    </p>
+  </div>
+</section>
+
 <!-- MAIN FORM -->
 <div class="form-section" id="contact-form">
   <h2>Book Installation</h2>
@@ -572,12 +582,7 @@
     </div>
   </div>
 </div>
-<div class="section-container">
-  <div class="section-header">
-    <h2>Now Available: BSNL IPTV with 300+ Channels</h2>
-    <p>Upgrade your entertainment! Get 300+ live TV channels delivered directly through your fiber connection. No dish or cable wires required.</p>
-  </div>
-</div>
+
 <!-- STEPS -->
 <div class="section-container">
   <div class="section-header">
@@ -928,16 +933,12 @@ function handlePlanOtt(plan) {
 }
 
 function showComboSection(tokens) {
-  document.getElementById('ottSection').style.display = 'block';
-  document.getElementById('addonSection').style.display = 'none';
-  renderComboTokens(tokens);
-  renderCombos(tokens);
-  updateBottomBar();
+  // The OTT HTML section is not present on this page, so we safely bypass it to prevent errors.
+  updateBottomBar(); 
 }
 
 function hideOttSections() {
-  document.getElementById('ottSection').style.display = 'none';
-  document.getElementById('addonSection').style.display = 'none';
+  // Safely bypass since the sections don't exist
 }
 
 function getSelectedPlanTokens() {
