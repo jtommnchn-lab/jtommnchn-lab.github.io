@@ -1124,23 +1124,35 @@ function submitForm() {
   if (!name) { alert('Please enter your full name.'); return; }
   if (!phone || phone.length !== 10) { alert('Please enter a valid 10-digit mobile number.'); return; }
   if (!area) { alert('Please enter your area / locality.'); return; }
-  if (!selectedPlanId) { alert('Please select a plan.'); return; }
 
-  const plan = plansData.find(p => p.id === selectedPlanId);
-  if (!plan) { alert('Selected plan not found. Please pick again.'); return; }
-  
-  let totalPrice = getPlanPrice(plan);
-  if (totalPrice === null) { alert('This plan is not available for the selected duration.'); return; }
+  // --- PLAN IS NOW OPTIONAL ---
+  let planName = "Not Selected";
+  let planSpeed = "";
+  let totalPrice = 0;
+  let ottCombo = "None";
+  let plan = null;
 
-  const combos = getCombosForTokens(getSelectedPlanTokens() + extraTokens);
-  const combo = selectedCombo ? combos.find(c => c.name === selectedCombo) : null;
-  let ottCombo = combo ? combo.name : "None";
+  if (selectedPlanId) {
+    plan = plansData.find(p => p.id === selectedPlanId);
+    if (plan) {
+      planName = plan.name;
+      planSpeed = plan.speed;
+      
+      // Calculate Price
+      totalPrice = getPlanPrice(plan) || 0;
+      
+      // Resolve OTT Combo
+      const combos = getCombosForTokens(getSelectedPlanTokens() + extraTokens);
+      const combo = selectedCombo ? combos.find(c => c.name === selectedCombo) : null;
+      ottCombo = combo ? combo.name : "None";
 
-  if (selectedAddon) {
-    const addonPlan = plansData.find(p => p.id === selectedAddon);
-    if (addonPlan) {
-      ottCombo += ` + ${addonPlan.name} (₹${addonPlan.base})`;
-      totalPrice += addonPlan.base;
+      if (selectedAddon) {
+        const addonPlan = plansData.find(p => p.id === selectedAddon);
+        if (addonPlan) {
+          ottCombo += ` + ${addonPlan.name} (₹${addonPlan.base})`;
+          totalPrice += addonPlan.base;
+        }
+      }
     }
   }
 
@@ -1148,19 +1160,21 @@ function submitForm() {
   const bottomBtn = document.getElementById('bottomBtn');
   if (bottomBtn) bottomBtn.disabled = true;
 
+  // 1. Prepare Data for Google Sheets
   const formData = new FormData();
   formData.append('token', FORM_TOKEN);
   formData.append('name', name);
   formData.append('phone', phone);
   formData.append('area', area);
-  formData.append('plan', `${plan.name} (${plan.speed})`);
-  formData.append('duration', currentDuration);
-  formData.append('price', `₹${totalPrice}`);
+  formData.append('plan', selectedPlanId ? `${planName} (${planSpeed})` : "Not Selected");
+  formData.append('duration', selectedPlanId ? currentDuration : "—");
+  formData.append('price', selectedPlanId ? `₹${totalPrice}` : "—");
   formData.append('ott', ottCombo + (extraTokens > 0 ? ` + ${extraTokens} free tokens` : ""));
   formData.append('lat', userLat);
   formData.append('lng', userLng);
   formData.append('source', 'form');
 
+  // 2. Send to Google Sheets
   fetch(GOOGLE_SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
@@ -1169,13 +1183,19 @@ function submitForm() {
     console.error('Sheet submit error:', err);
   });
 
+  // 3. Open WhatsApp with prefilled message
   let message = `🔔 *New Connection Request*%0A%0A` +
     `👤 Name: ${encodeURIComponent(name)}%0A` +
     `📱 Phone: ${encodeURIComponent(phone)}%0A` +
-    `📍 Area: ${encodeURIComponent(area)}%0A` +
-    `📦 Plan: ${encodeURIComponent(plan.name)} (${plan.speed})%0A` +
-    `💰 Price: ₹${totalPrice}${getPriceLabel()}%0A` +
-    `📅 Duration: ${currentDuration}`;
+    `📍 Area: ${encodeURIComponent(area)}%0A`;
+    
+  if (selectedPlanId) {
+    message += `📦 Plan: ${encodeURIComponent(planName)} (${planSpeed})%0A` +
+               `💰 Price: ₹${totalPrice}${getPriceLabel()}%0A` +
+               `📅 Duration: ${currentDuration}`;
+  } else {
+    message += `📦 Plan: Not Selected (Needs assistance to choose)`;
+  }
 
   if (ottCombo !== "None") {
     message += `%0A🎬 OTT Combo: ${encodeURIComponent(ottCombo)}`;
@@ -1187,6 +1207,7 @@ function submitForm() {
   const waUrl = `https://wa.me/919447072230?text=${message}`;
   window.open(waUrl, '_blank');
 
+  // Re-enable after short cooldown
   setTimeout(() => {
     submitting = false;
     if (bottomBtn) bottomBtn.disabled = false;
