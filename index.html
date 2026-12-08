@@ -386,23 +386,30 @@ a{text-decoration:none}
 <!-- ============ INSTALLATION FORM ============ -->
 <div class="form-card" id="contact-form">
   <h2>Book Installation</h2>
-  <form class="install-form" onsubmit="event.preventDefault(); submitForm();">
-    <label>Plan (optional)
-      <select id="planSelect" onchange="onPlanDropdownChange()">
-        <option value="">Choose your plan — optional</option>
-      </select>
-    </label>
-    <label>Your Name <span class="req">*</span>
-      <input id="userName" type="text" placeholder="Full name" required>
-    </label>
-    <label>Mobile Number <span class="req">*</span>
-      <input id="userPhone" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required>
-    </label>
-    <label>Street / Apartment / Google Maps Pin <span class="req">*</span>
-      <input id="userArea" type="text" placeholder="e.g. 3rd Cross St, Lakshmi Nagar" required>
-    </label>
-    <button type="submit">Check Availability →</button>
-  </form>
+<form class="install-form" onsubmit="event.preventDefault(); submitForm();">
+  <label>Plan (optional)
+    <select id="planSelect" onchange="onPlanDropdownChange()">
+      <option value="">Choose your plan — optional</option>
+    </select>
+  </label>
+
+  <label>
+    <span class="label-text">Your Name <span class="req">*</span></span>
+    <input id="userName" type="text" placeholder="Full name" required>
+  </label>
+
+  <label>
+    <span class="label-text">Mobile Number <span class="req">*</span></span>
+    <input id="userPhone" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required>
+  </label>
+
+  <label>
+    <span class="label-text">Street / Apartment / Google Maps Pin <span class="req">*</span></span>
+    <input id="userArea" type="text" placeholder="e.g. 3rd Cross St, Lakshmi Nagar" required>
+  </label>
+
+  <button type="submit">Check Availability →</button>
+</form>
 </div>
 
 <!-- ============ PLANS ============ -->
