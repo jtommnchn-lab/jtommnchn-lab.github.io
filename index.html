@@ -131,8 +131,28 @@ a{text-decoration:none}
 }
 .form-card h2{text-align:center;margin-bottom:22px;font-size:1.35rem;color:var(--primary);font-weight:800}
 .install-form{display:grid;gap:16px}
-.install-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;color:var(--text)}
-.install-form label span.req{color:#dc2626;font-weight:400}
+.install-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--text);
+}
+
+/* New: wrapper keeps "Label Text *" on one line */
+.install-form .label-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.install-form .req {
+  color: #dc2626;
+  font-weight: 700;
+  line-height: 1;
+}
 .install-form input,.install-form select{
   padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);
   border-radius:12px;font-size:.98rem;color:var(--text);font-family:inherit;
