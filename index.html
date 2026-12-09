@@ -7,7 +7,6 @@
 <meta name="description" content="BSNL Bharat Fibre in Nanganallur, Chennai. Plans from ₹499/month, up to 1 Gbps, free OTT bundles, local support. Installed in 1–2 days. Call +91 9447072230.">
 <link rel="canonical" href="https://bsnlnanganallur.in/">
 
-<!-- Structured data: unchanged from your existing block -->
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -23,24 +22,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ============ 13. DESIGN TOKENS (Darkened dim text) ============ */
+/* ============ DESIGN TOKENS ============ */
 :root{
   --bg:#F8FAFC;
   --surface:#FFFFFF;
   --border:#E2E8F0;
   --text:#1E293B;
-  --dim:#475569;             /* Darkened from #64748B for better contrast */
+  --dim:#475569;             
   
-  /* 4. Colour System */
-  --primary:#003399;         /* BSNL Blue */
+  --primary:#003399;         
   --primary-dark:#002a7a;
   --primary-light:#EEF2FF;
-  --primary-mid:#1E40AF;     /* Replaced purple for Elite OTT */
+  --primary-mid:#1E40AF;     
   
-  --accent:#FF6600;          /* Hero CTA / Urgency only */
-  --amber:#F59E0B;           /* Popular Badges */
-  --green:#10B981;           /* Free / Selected states */
-  --danger:#dc2626;          /* Required asterisks */
+  --accent:#FF6600;          
+  --amber:#F59E0B;           
+  --green:#10B981;           
+  --danger:#dc2626;          
 
   --radius:20px;
   --shadow-sm:0 2px 10px rgba(0,0,0,.03);
@@ -80,7 +78,6 @@ a{text-decoration:none}
 .hero .value-line strong{color:#FFD08A}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 
-/* 11. Button Micro-interaction */
 .btn{position:relative;display:inline-block;padding:16px 32px;border-radius:999px;font-weight:800;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none;overflow:hidden;}
 .btn:active{transform:scale(.97)}
 .btn:hover{text-decoration:none;transform:translateY(-2px)}
@@ -91,14 +88,15 @@ a{text-decoration:none}
 .trust-row{list-style:none;padding:0;margin:12px 0 0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:rgba(255,255,255,.9);}
 .trust-row li::before{content:"✓ ";color:#4ADE80;font-weight:800}
 
-/* ============ 12. SECTION SHELL (Spacing Rhythm) ============ */
+/* ============ SECTION SHELL ============ */
 .section{max-width:1000px;margin:0 auto;padding:64px 20px}
 .section-header{text-align:center;margin-bottom:32px}
 .section-header h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;color:var(--primary);margin-bottom:8px}
 .section-header p{color:var(--dim);font-size:1.05rem}
 
-/* ============ 1 & 2. INSTALLATION FORM ============ */
-.form-card{max-width:720px;margin:-60px auto 0;position:relative;z-index:10;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow-md);}
+/* ============ INSTALLATION FORM ============ */
+.form-card{max-width:720px;margin:-60px auto 0;position:relative;z-index:10;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow-md);transition:box-shadow .3s, border-color .3s;}
+.form-card.highlight{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.2);}
 .form-card h2{text-align:center;margin-bottom:22px;font-size:1.5rem;color:var(--primary);font-weight:800}
 .install-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 
@@ -111,7 +109,6 @@ a{text-decoration:none}
 .install-form input,.install-form select{padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;font-size:.98rem;color:var(--text);font-family:inherit;width:100%;transition:all .2s;}
 .install-form input:focus,.install-form select:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(0,51,153,.08);}
 
-/* 2. Make dropdown distinct */
 .install-form select{
   background:#F8FAFC;
   border-style:dashed;
@@ -126,6 +123,7 @@ a{text-decoration:none}
 
 .install-form button{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px;border:0;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;box-shadow:0 8px 20px rgba(0,51,153,.25);transition:transform .2s;}
 .install-form button:hover{transform:translateY(-1px)}
+.install-form button:disabled{opacity:0.7;cursor:wait;transform:none;}
 
 /* ============ TABS ============ */
 .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
@@ -133,7 +131,6 @@ a{text-decoration:none}
 .tab-btn:hover{background:var(--primary-light);color:var(--primary)}
 .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(0,51,153,.2);}
 
-/* 14. Plan Hint Strip */
 .plan-hint{background:var(--primary-light);border-left:4px solid var(--primary);padding:14px 20px;border-radius:8px;font-size:.9rem;margin-bottom:28px;color:var(--text);display:flex;gap:8px;align-items:flex-start;}
 .plan-hint strong{color:var(--primary);white-space:nowrap;}
 
@@ -144,7 +141,6 @@ a{text-decoration:none}
 .plan-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative;display:flex;flex-direction:column;height:100%;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;}
 .plan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary)}
 
-/* 5. Card Selection State */
 .plan-card.selected{border-color:var(--green)!important;box-shadow:0 0 0 2px var(--green);background:#F0FDF4}
 .plan-card.selected::after{content:"✓";position:absolute;top:14px;right:14px;width:28px;height:28px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;box-shadow:0 2px 6px rgba(16,185,129,.4);animation:pop .25s ease;}
 @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -190,7 +186,7 @@ a{text-decoration:none}
 .step-card h4{font-size:1rem;margin-bottom:6px}
 .step-card p{font-size:.85rem;color:var(--dim)}
 
-/* ============ PROVIDERS (hidden SEO copy) ============ */
+/* ============ PROVIDERS (SEO) ============ */
 .seo-copy{font-size:13px;color:#94A3B8;line-height:1.7;background:transparent;padding:0;}
 .providers-note{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:16px;}
 
@@ -203,7 +199,7 @@ a{text-decoration:none}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 18px 18px;font-size:.9rem;color:var(--dim);line-height:1.7}
 
-/* ============ 8. TESTIMONIALS ============ */
+/* ============ TESTIMONIALS ============ */
 .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .testi-card{background:var(--surface);padding:36px 24px 24px;border-radius:var(--radius);border:1px solid var(--border);position:relative;}
 .testi-card::before{content:"“";position:absolute;top:10px;left:20px;font-size:3rem;line-height:1;color:#DBEAFE;font-family:Georgia,serif;font-weight:900;}
@@ -211,7 +207,7 @@ a{text-decoration:none}
 .testi-card blockquote{font-size:.9rem;color:var(--dim);line-height:1.6;margin-bottom:14px;font-style:italic}
 .testi-card cite{font-style:normal;font-weight:700;font-size:.9rem}
 
-/* ============ 10. OFFICE ============ */
+/* ============ OFFICE ============ */
 .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 .location-card{background:var(--surface);padding:32px;border-radius:var(--radius);border:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
 .location-card h3{color:var(--primary);font-size:1.3rem;font-weight:800}
@@ -222,14 +218,64 @@ a{text-decoration:none}
 .map-container iframe{width:100%;height:100%;border:none;display:block}
 @media(max-width:768px){.location-grid{grid-template-columns:1fr}}
 
-/* ============ 16. MOBILE ACTION BAR ============ */
+/* ============ STICKY CHECKOUT BAR ============ */
+.checkout-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 998;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkout-bar.show {
+  transform: translateY(0);
+}
+
+.checkout-info {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.checkout-label {
+  color: var(--dim);
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+.checkout-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255,102,0,0.3);
+  transition: transform 0.2s;
+}
+
+.checkout-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ============ MOBILE ACTION BAR ============ */
 .mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:10px;gap:10px;z-index:999;border-top:1px solid var(--border);}
 .mobile-bar .bar-btn{flex:1;text-align:center;padding:14px 10px;border-radius:12px;font-weight:800;font-size:.9rem;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;}
 .mobile-bar .bar-btn.call{background:var(--primary);color:#fff}
 .mobile-bar .bar-btn.wa{background:#25D366;color:#fff}
 .mobile-bar .bar-btn:hover{opacity:.92;text-decoration:none}
 
-/* ============ 17. POPUP (Bottom Sheet on Mobile) ============ */
+/* ============ POPUP ============ */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;justify-content:center;align-items:center;padding:20px;}
 .modal-overlay.open{display:flex}
 .modal-content{background:#fff;padding:32px;border-radius:20px;max-width:420px;width:100%;position:relative;text-align:center;}
@@ -239,23 +285,25 @@ a{text-decoration:none}
 .modal-input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:10px;margin-bottom:12px;font-size:16px;font-family:inherit;}
 .modal-input:focus{outline:none;border-color:var(--primary)}
 .modal-submit{background:var(--accent);color:#fff;border:0;padding:14px;width:100%;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer}
+.modal-submit:disabled{opacity:0.7;cursor:wait;}
 
-/* ============ RESPONSIVE (15, 6, 17) ============ */
+/* ============ RESPONSIVE ============ */
 @media(max-width:768px){
   .mobile-bar{display:flex}
   body{padding-bottom:80px}
+  
+  .checkout-bar { bottom: 64px; padding: 12px 16px; }
+  .checkout-info { display: flex; flex-direction: column; line-height: 1.2; }
+  .checkout-label { font-size: 0.75rem; margin-bottom: 2px; }
+  .checkout-btn { padding: 10px 16px; font-size: 0.85rem; }
+
   .section{padding:44px 16px}
   .hero{padding:48px 16px 40px}
-  
-  /* 6. Hide hero trust row on mobile */
   .hero .trust-row{display:none}
   .hero .sub{font-size:.95rem}
 
-  /* 1. Form Stack */
   .install-form{grid-template-columns:1fr}
   .form-card{margin-top:-30px;padding:24px 20px}
-  
-  /* 15. Prevent iOS Auto-Zoom */
   .install-form input, .install-form select { font-size:16px; }
 
   .header{padding:10px 14px}
@@ -263,7 +311,6 @@ a{text-decoration:none}
   .nav-links{justify-content:flex-start;padding-bottom:4px}
   .location-card{padding:24px}
   
-  /* 17. Bottom Sheet Popup */
   .modal-content{position:fixed;bottom:0;left:0;right:0;border-radius:20px 20px 0 0;max-width:100%;animation:slideUp .3s ease;}
   @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 }
@@ -273,7 +320,6 @@ a{text-decoration:none}
 
 <a href="#main" class="skip-link">Skip to main content</a>
 
-<!-- ============ HEADER ============ -->
 <header class="header">
   <img src="https://jtommnchn-lab.github.io/bsnl-logo.png" alt="BSNL Logo">
   <div class="header-actions">
@@ -298,7 +344,6 @@ a{text-decoration:none}
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
 <section id="home" class="hero">
   <div class="hero-content">
     <h1>BSNL <span>Bharat Fibre</span> in Nanganallur</h1>
@@ -316,7 +361,6 @@ a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ INSTALLATION FORM ============ -->
 <div class="form-card" id="contact-form">
   <h2>Book Installation</h2>
   <form class="install-form" onsubmit="event.preventDefault(); submitForm();">
@@ -346,7 +390,6 @@ a{text-decoration:none}
   </form>
 </div>
 
-<!-- ============ PLANS ============ -->
 <section id="plans-section" class="section">
   <div class="section-header">
     <h2>Choose Your Plan</h2>
@@ -364,7 +407,6 @@ a{text-decoration:none}
     <button class="tab-btn" onclick="switchPlanTab('quarterly', this)">Quarterly Plans</button>
   </div>
 
-  <!-- TAB 1: PURE INTERNET -->
   <div id="tab-internet" class="plan-category active">
     <article class="plan-card" onclick="selectPlanFromCard('fibre-basic', event)" id="card-fibre-basic">
       <span class="tag">Best Value</span>
@@ -432,7 +474,6 @@ a{text-decoration:none}
     </div>
   </div>
 
-  <!-- TAB 2: INTERNET + OTT -->
   <div id="tab-ott" class="plan-category">
     <article class="plan-card" onclick="selectPlanFromCard('fibre-lite', event)" id="card-fibre-lite">
       <h3>Fibre Lite OTT</h3>
@@ -472,7 +513,6 @@ a{text-decoration:none}
     </article>
   </div>
 
-  <!-- TAB 3: QUARTERLY -->
   <div id="tab-quarterly" class="plan-category">
     <article class="plan-card" onclick="selectPlanFromCard('fibre-entry', event)" id="card-fibre-entry">
       <h3>Fibre Entry</h3>
@@ -500,7 +540,6 @@ a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ WHY US ============ -->
 <section class="section">
   <div class="section-header"><h2>Why Nanganallur Chooses BSNL Fiber</h2></div>
   <div class="why-grid">
@@ -527,13 +566,11 @@ a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ PROVIDERS (SEO paragraph preserved) ============ -->
 <section class="section">
   <div class="section-header">
     <h2>Internet Providers in Nanganallur</h2>
     <p>BSNL Fibre &amp; IPTV — compared with ACT, Hathway, Airtel and Jio.</p>
   </div>
-  <!-- TODO: Insert provider comparison TABLE here later. -->
   <div class="providers-note">
     <p class="seo-copy">
       Several internet providers serve Nanganallur, Chennai (600061), including BSNL Bharat Fibre, ACT Fibernet, Hathway, Airtel, and Jio. For residents in Nanganallur, Ullagaram, and Thillai Ganga Nagar, BSNL offers reliable fibre broadband plans starting from ₹499/month for 60 Mbps. BSNL also provides IPTV with 300+ live channels, unlimited data, and local installation support through its Nanganallur office.
@@ -541,7 +578,6 @@ a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ STEPS ============ -->
 <section class="section">
   <div class="section-header"><h2>New Connection in 4 Steps</h2></div>
   <div class="steps">
@@ -552,7 +588,6 @@ a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section class="section faq">
   <div class="section-header"><h2>Frequently Asked Questions</h2></div>
   <details>
@@ -573,13 +608,11 @@ a{text-decoration:none}
   </details>
 </section>
 
-<!-- ============ TESTIMONIALS ============ -->
 <section class="section" id="testimonials">
   <div class="section-header"><h2>What Our Customers Say</h2></div>
   <div class="testi-grid" id="testimonialContainer"></div>
 </section>
 
-<!-- ============ OFFICE ============ -->
 <section class="section" id="location-section">
   <div class="section-header">
     <h2>Visit Our Office</h2>
@@ -608,7 +641,14 @@ a{text-decoration:none}
 
 </main>
 
-<!-- ============ MOBILE ACTION BAR (SVG Icons) ============ -->
+<div id="checkoutBar" class="checkout-bar">
+  <div class="checkout-info">
+    <span class="checkout-label">Selected:</span>
+    <strong id="checkoutPlanName">None</strong>
+  </div>
+  <button class="checkout-btn" onclick="scrollToForm()">Proceed to Book →</button>
+</div>
+
 <div class="mobile-bar">
   <a href="tel:+919447072230" class="bar-btn call">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -620,7 +660,6 @@ a{text-decoration:none}
   </a>
 </div>
 
-<!-- ============ POPUP ============ -->
 <div id="leadPopup" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
   <div class="modal-content">
     <button class="close-btn" onclick="closePopup()" aria-label="Close popup">×</button>
@@ -634,8 +673,10 @@ a{text-decoration:none}
 
 <script>
 /* ============================================================
-   PLAN DATA
+   ⚠️ REPLACE THIS URL WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
    ============================================================ */
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3O-hwXYI-AT1NvTPUrLoaSaurFvOJ5LESSQSEV_VYCu_gnQMD_Vgj5jyxbBtfOUqTYQ/exec";
+
 const plansData = [
   { id:"fibre-entry",    name:"Fibre Entry",       speed:"25 Mbps",  base:null, qPrice:999,  tokens:0,  qOnly:true },
   { id:"ghar-wifi",      name:"Ghar Ka WiFi",      speed:"40 Mbps",  base:null, qPrice:1197, tokens:0,  qOnly:true },
@@ -663,6 +704,8 @@ const testimonialsData = [
 let currentDuration = "monthly";
 let selectedPlanId  = null;
 let selectedAddon   = null;
+let userLat = "";
+let userLng = "";
 
 document.addEventListener("DOMContentLoaded", () => {
   populatePlanDropdown();
@@ -670,6 +713,38 @@ document.addEventListener("DOMContentLoaded", () => {
   detectLocation();
   setTimeout(openPopup, 15000);
 });
+
+function updateCheckoutBar() {
+  const bar = document.getElementById("checkoutBar");
+  const planNameLabel = document.getElementById("checkoutPlanName");
+  
+  let text = "None";
+  
+  if (selectedPlanId) {
+    const plan = plansData.find(p => p.id === selectedPlanId);
+    if (plan) text = plan.name;
+    
+    if (selectedAddon) {
+      const addon = plansData.find(p => p.id === selectedAddon);
+      if (addon) text += ` + ${addon.name.replace(" Bundle", "")}`;
+    }
+  }
+  
+  planNameLabel.textContent = text;
+  
+  if (selectedPlanId) {
+    bar.classList.add("show");
+  } else {
+    bar.classList.remove("show");
+  }
+}
+
+function scrollToForm() {
+  const form = document.getElementById("contact-form");
+  form.scrollIntoView({ behavior: "smooth", block: "center" });
+  form.classList.add("highlight");
+  setTimeout(() => { form.classList.remove("highlight"); }, 1500);
+}
 
 function switchPlanTab(name, el){
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -687,6 +762,7 @@ function selectPlanFromCard(planId, ev){
     document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
     document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
     document.getElementById("planSelect").value = "";
+    updateCheckoutBar();
     return;
   }
 
@@ -705,17 +781,20 @@ function selectPlanFromCard(planId, ev){
 
   populatePlanDropdown();
   document.getElementById("planSelect").value = planId;
+  updateCheckoutBar();
 }
 
 function selectAddonBundle(addonId){
   if (selectedAddon === addonId){
     selectedAddon = null;
     document.getElementById("card-" + addonId).classList.remove("selected");
+    updateCheckoutBar();
     return;
   }
   document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
   selectedAddon = addonId;
   document.getElementById("card-" + addonId).classList.add("selected");
+  updateCheckoutBar();
 }
 
 function getPlanPrice(plan){
@@ -750,12 +829,13 @@ function populatePlanDropdown(){
 
 function onPlanDropdownChange(){
   const val = document.getElementById("planSelect").value;
-  if (!val){ selectedPlanId = null; return; }
+  if (!val){ selectedPlanId = null; updateCheckoutBar(); return; }
   const plan = plansData.find(p => p.id === val);
   if (!plan) return;
   if (plan.qOnly && currentDuration !== "quarterly") currentDuration = "quarterly";
   selectedPlanId = val;
   populatePlanDropdown();
+  updateCheckoutBar();
 }
 
 function detectLocation(){
@@ -763,8 +843,10 @@ function detectLocation(){
   if (!navigator.geolocation){ input.value = "Nanganallur, Chennai"; return; }
   navigator.geolocation.getCurrentPosition(
     pos => {
-      const { latitude, longitude } = pos.coords;
-      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`)
+      userLat = pos.coords.latitude;
+      userLng = pos.coords.longitude;
+      
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLng}`)
         .then(r => r.json())
         .then(d => {
           const s = d.address?.suburb || d.address?.neighbourhood || d.address?.city_district || d.address?.city || "";
@@ -788,11 +870,17 @@ function renderTestimonials(){
   `).join("");
 }
 
+/* ============================================================
+   FORM SUBMISSION LOGIC (Matches your Apps Script exactly)
+   ============================================================ */
 function submitForm(){
   const name  = document.getElementById("userName").value.trim();
   const phone = document.getElementById("userPhone").value.trim();
   const area  = document.getElementById("userArea").value.trim();
   const plan  = document.getElementById("planSelect").value;
+  
+  const submitBtn = document.querySelector('.install-form button[type="submit"]');
+  const originalBtnText = submitBtn.innerHTML;
 
   if (!name || !phone || !area){
     alert("Please fill in your name, mobile number, and area.");
@@ -803,36 +891,142 @@ function submitForm(){
     return;
   }
 
-  const planName = plan ? (plansData.find(p => p.id === plan)?.name || plan) : "Not selected";
+  const planObj = plansData.find(p => p.id === plan);
+  const planName = planObj ? planObj.name : "Not selected";
+  const planPrice = planObj ? getPlanPrice(planObj) : "";
   const addonName = selectedAddon ? (plansData.find(p => p.id === selectedAddon)?.name || selectedAddon) : "None";
 
-  const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
-    + `Name: ${encodeURIComponent(name)}%0A`
-    + `Phone: ${phone}%0A`
-    + `Area: ${encodeURIComponent(area)}%0A`
-    + `Plan: ${encodeURIComponent(planName)}%0A`
-    + `OTT Add-on: ${encodeURIComponent(addonName)}`;
+  // Prepare URL-encoded data to match e.parameter in Google Script
+  const formData = new URLSearchParams();
+  formData.append("token", "bsnl-nanganallur-2024");
+  formData.append("source", "form");
+  formData.append("name", name);
+  formData.append("phone", phone);
+  formData.append("area", area);
+  formData.append("plan", planName);
+  formData.append("duration", currentDuration);
+  formData.append("price", planPrice || "");
+  formData.append("ott", addonName);
+  formData.append("lat", userLat);
+  formData.append("lng", userLng);
 
-  window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+  // UI Loading state
+  submitBtn.innerHTML = "Saving...";
+  submitBtn.disabled = true;
+
+  // Send to Google Sheets
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors", 
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: formData.toString()
+  })
+  .then(() => {
+    // Construct WhatsApp Message
+    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
+      + `Name: ${encodeURIComponent(name)}%0A`
+      + `Phone: ${phone}%0A`
+      + `Area: ${encodeURIComponent(area)}%0A`
+      + `Plan: ${encodeURIComponent(planName)}%0A`
+      + `OTT Add-on: ${encodeURIComponent(addonName)}`;
+
+    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    
+    // Reset form
+    document.querySelector('.install-form').reset();
+    
+    // Reset selections
+    selectedPlanId = null;
+    selectedAddon = null;
+    document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+    document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
+    document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
+    document.getElementById("checkoutBar").classList.remove("show");
+    
+    submitBtn.innerHTML = originalBtnText;
+    submitBtn.disabled = false;
+  })
+  .catch((error) => {
+    console.error("Error saving to sheet:", error);
+    alert("There was an issue saving your details, but we will still connect you on WhatsApp.");
+    
+    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
+      + `Name: ${encodeURIComponent(name)}%0A`
+      + `Phone: ${phone}%0A`
+      + `Area: ${encodeURIComponent(area)}%0A`
+      + `Plan: ${encodeURIComponent(planName)}%0A`
+      + `OTT Add-on: ${encodeURIComponent(addonName)}`;
+    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+
+    submitBtn.innerHTML = originalBtnText;
+    submitBtn.disabled = false;
+  });
 }
 
+/* ============================================================
+   POPUP SUBMISSION LOGIC (Matches your Apps Script exactly)
+   ============================================================ */
 function openPopup(){
   if (sessionStorage.getItem("popupShown")) return;
   document.getElementById("leadPopup").classList.add("open");
   sessionStorage.setItem("popupShown", "1");
 }
+
 function closePopup(){ document.getElementById("leadPopup").classList.remove("open"); }
+
 function submitPopup(){
   const name  = document.getElementById("popupName").value.trim();
   const phone = document.getElementById("popupPhone").value.trim();
+  const submitBtn = document.querySelector('.modal-submit');
+  const originalBtnText = submitBtn.innerHTML;
+
   if (!name || !/^\d{10}$/.test(phone)){
     alert("Please enter your name and a valid 10-digit mobile number.");
     return;
   }
-  const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
-  window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
-  closePopup();
+
+  const formData = new URLSearchParams();
+  formData.append("token", "bsnl-nanganallur-2024");
+  formData.append("source", "popup");
+  formData.append("name", name);
+  formData.append("phone", phone);
+  formData.append("area", "Popup Form Query");
+  formData.append("plan", "None");
+  formData.append("duration", "");
+  formData.append("price", "");
+  formData.append("ott", "None");
+  formData.append("lat", userLat);
+  formData.append("lng", userLng);
+
+  submitBtn.innerHTML = "Saving...";
+  submitBtn.disabled = true;
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formData.toString()
+  })
+  .then(() => {
+    const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
+    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    closePopup();
+    document.getElementById("popupName").value = "";
+    document.getElementById("popupPhone").value = "";
+    submitBtn.innerHTML = originalBtnText;
+    submitBtn.disabled = false;
+  })
+  .catch(() => {
+    const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
+    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    closePopup();
+    submitBtn.innerHTML = originalBtnText;
+    submitBtn.disabled = false;
+  });
 }
+
 document.getElementById("leadPopup").addEventListener("click", e => {
   if (e.target.id === "leadPopup") closePopup();
 });
@@ -840,4 +1034,3 @@ document.getElementById("leadPopup").addEventListener("click", e => {
 
 </body>
 </html>
-```
