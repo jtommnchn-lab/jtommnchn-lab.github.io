@@ -919,16 +919,14 @@ function submitForm(){
   submitBtn.innerHTML = "Saving...";
   submitBtn.disabled = true;
 
-  fetch(GOOGLE_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors", 
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded"
-    },
-    body: formData.toString()
+  const getUrl = `${GOOGLE_SCRIPT_URL}?${formData.toString()}`;
+
+  fetch(getUrl, {
+    method: "GET",
+    mode: "no-cors"
   })
   .then(() => {
-    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
+    // ... rest of your success logic ...    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
       + `Name: ${encodeURIComponent(name)}%0A`
       + `Phone: ${phone}%0A`
       + `Area: ${encodeURIComponent(area)}%0A`
