@@ -990,32 +990,37 @@ function submitPopup(){
     return;
   }
 
-  // Format exactly as Google Script expects
-  const formData = new URLSearchParams();
-  formData.append("token", "bsnl-nanganallur-2024");
-  formData.append("source", "popup");
-  formData.append("name", name);
-  formData.append("phone", phone);
-  formData.append("area", "Popup Form Query");
-  formData.append("plan", "None");
-  formData.append("duration", "");
-  formData.append("price", "");
-  formData.append("ott", "None");
-  formData.append("lat", userLat);
-  formData.append("lng", userLng);
+  // Use URLSearchParams to build the exact query string Google Scripts needs
+  const params = new URLSearchParams();
+  params.append("token", "bsnl-nanganallur-2024");
+  params.append("source", "popup");
+  params.append("name", name);
+  params.append("phone", phone);
+  params.append("area", "Popup Form Query");
+  params.append("plan", "None");
+  params.append("duration", "");
+  params.append("price", "");
+  params.append("ott", "None");
+  params.append("lat", userLat || "");
+  params.append("lng", userLng || "");
 
   submitBtn.innerHTML = "Saving...";
   submitBtn.disabled = true;
 
-  fetch(GOOGLE_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: formData.toString()
+  // Use GET request instead of POST to avoid CORS and body-stripping issues
+  const getUrl = `${GOOGLE_SCRIPT_URL}?${params.toString()}`;
+
+  fetch(getUrl, {
+    method: "GET",
+    mode: "no-cors" 
   })
   .then(() => {
+    // Block future popups on this device since they submitted it
+    localStorage.setItem("bsnlPopupSubmitted", "true");
+
     const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
     window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    
     closePopup();
     document.getElementById("popupName").value = "";
     document.getElementById("popupPhone").value = "";
@@ -1023,8 +1028,10 @@ function submitPopup(){
     submitBtn.disabled = false;
   })
   .catch(() => {
+    // Even if fetch fails, show WhatsApp so the lead isn't lost
     const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
     window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    
     closePopup();
     submitBtn.innerHTML = originalBtnText;
     submitBtn.disabled = false;
