@@ -672,10 +672,7 @@ a{text-decoration:none}
 </div>
 
 <script>
-/* ============================================================
-   ⚠️ REPLACE THIS URL WITH YOUR DEPLOYED GOOGLE APPS SCRIPT URL
-   ============================================================ */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3O-hwXYI-AT1NvTPUrLoaSaurFvOJ5LESSQSEV_VYCu_gnQMD_Vgj5jyxbBtfOUqTYQ/exec";
+const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 
 const plansData = [
   { id:"fibre-entry",    name:"Fibre Entry",       speed:"25 Mbps",  base:null, qPrice:999,  tokens:0,  qOnly:true },
@@ -711,7 +708,8 @@ document.addEventListener("DOMContentLoaded", () => {
   populatePlanDropdown();
   renderTestimonials();
   detectLocation();
-  setTimeout(openPopup, 15000);
+  // Popup timer set to 7 seconds (7000 ms)
+  setTimeout(openPopup, 7000); 
 });
 
 function updateCheckoutBar() {
@@ -870,9 +868,6 @@ function renderTestimonials(){
   `).join("");
 }
 
-/* ============================================================
-   FORM SUBMISSION LOGIC (Matches your Apps Script exactly)
-   ============================================================ */
 function submitForm(){
   const name  = document.getElementById("userName").value.trim();
   const phone = document.getElementById("userPhone").value.trim();
@@ -896,7 +891,6 @@ function submitForm(){
   const planPrice = planObj ? getPlanPrice(planObj) : "";
   const addonName = selectedAddon ? (plansData.find(p => p.id === selectedAddon)?.name || selectedAddon) : "None";
 
-  // Prepare URL-encoded data to match e.parameter in Google Script
   const formData = new URLSearchParams();
   formData.append("token", "bsnl-nanganallur-2024");
   formData.append("source", "form");
@@ -910,11 +904,9 @@ function submitForm(){
   formData.append("lat", userLat);
   formData.append("lng", userLng);
 
-  // UI Loading state
   submitBtn.innerHTML = "Saving...";
   submitBtn.disabled = true;
 
-  // Send to Google Sheets
   fetch(GOOGLE_SCRIPT_URL, {
     method: "POST",
     mode: "no-cors", 
@@ -924,7 +916,6 @@ function submitForm(){
     body: formData.toString()
   })
   .then(() => {
-    // Construct WhatsApp Message
     const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
       + `Name: ${encodeURIComponent(name)}%0A`
       + `Phone: ${phone}%0A`
@@ -934,10 +925,8 @@ function submitForm(){
 
     window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
     
-    // Reset form
     document.querySelector('.install-form').reset();
     
-    // Reset selections
     selectedPlanId = null;
     selectedAddon = null;
     document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
@@ -965,9 +954,6 @@ function submitForm(){
   });
 }
 
-/* ============================================================
-   POPUP SUBMISSION LOGIC (Matches your Apps Script exactly)
-   ============================================================ */
 function openPopup(){
   if (sessionStorage.getItem("popupShown")) return;
   document.getElementById("leadPopup").classList.add("open");
