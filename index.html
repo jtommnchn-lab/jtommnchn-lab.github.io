@@ -955,13 +955,25 @@ function submitForm(){
 }
 
 function openPopup(){
-  if (sessionStorage.getItem("popupShown")) return;
+  // Check if the popup was shown recently (within 24 hours)
+  const lastShown = localStorage.getItem("bsnlPopupLastShown");
+  const now = new Date().getTime();
+  const twentyFourHours = 24 * 60 * 60 * 1000;
+
+  if (lastShown && (now - lastShown < twentyFourHours)) {
+    return; // Don't show if shown within the last 24 hours
+  }
+
+  // Show the popup
   document.getElementById("leadPopup").classList.add("open");
-  sessionStorage.setItem("popupShown", "1");
+  
+  // Save the current time so it doesn't pop up again immediately
+  localStorage.setItem("bsnlPopupLastShown", now);
 }
 
-function closePopup(){ document.getElementById("leadPopup").classList.remove("open"); }
-
+function closePopup(){ 
+  document.getElementById("leadPopup").classList.remove("open"); 
+}
 function submitPopup(){
   const name  = document.getElementById("popupName").value.trim();
   const phone = document.getElementById("popupPhone").value.trim();
