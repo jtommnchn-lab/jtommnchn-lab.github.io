@@ -3,16 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#003399">
 <title>BSNL Fiber Broadband Nanganallur, Chennai | Plans from ₹499 · Up to 1 Gbps</title>
 <meta name="description" content="BSNL Bharat Fibre in Nanganallur, Chennai. Plans from ₹499/month, up to 1 Gbps, free OTT bundles, local support. Installed in 1–2 days. Call +91 9447072230.">
 <link rel="canonical" href="https://bsnlnanganallur.in/">
 
+<!-- FIX #15: Open Graph + Twitter Card tags -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="BSNL Fiber Broadband Nanganallur, Chennai | Plans from ₹499">
+<meta property="og:description" content="BSNL Bharat Fibre in Nanganallur. Plans from ₹499/month, up to 1 Gbps, free OTT bundles, local support. Installed in 1–2 days.">
+<meta property="og:url" content="https://bsnlnanganallur.in/">
+<meta property="og:image" content="https://jtommnchn-lab.github.io/bsnl-logo.png">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="BSNL Fiber Nanganallur">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BSNL Fiber Broadband Nanganallur, Chennai | Plans from ₹499">
+<meta name="twitter:description" content="Plans from ₹499/month, up to 1 Gbps, free OTT bundles, local support. Installed in 1–2 days.">
+<meta name="twitter:image" content="https://jtommnchn-lab.github.io/bsnl-logo.png">
+
+<!-- FIX #14: JSON-LD @id linking + FIX #13: aligned hours -->
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"LocalBusiness","name":"BSNL Fiber Nanganallur","image":"https://jtommnchn-lab.github.io/bsnl-logo.png","url":"https://bsnlnanganallur.in","telephone":"+919447072230","priceRange":"₹499 - ₹4799","address":{"@type":"PostalAddress","streetAddress":"B3, Lakshmi Nagar Main Road","addressLocality":"Nanganallur, Chennai","addressRegion":"TN","postalCode":"600061","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":12.980331,"longitude":80.188991},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59","description":"24x7 calls and messages"}]},
-    {"@type":"Service","name":"BSNL Bharat Fiber Broadband","serviceType":"Fiber Broadband Internet","provider":{"@type":"LocalBusiness","name":"BSNL Fiber Nanganallur"},"areaServed":"Chennai"}
+    {
+      "@type":"LocalBusiness",
+      "@id":"#localbusiness",
+      "name":"BSNL Fiber Nanganallur",
+      "image":"https://jtommnchn-lab.github.io/bsnl-logo.png",
+      "url":"https://bsnlnanganallur.in",
+      "telephone":"+919447072230",
+      "priceRange":"₹499 - ₹4799",
+      "address":{
+        "@type":"PostalAddress",
+        "streetAddress":"B3, Lakshmi Nagar Main Road",
+        "addressLocality":"Nanganallur, Chennai",
+        "addressRegion":"TN",
+        "postalCode":"600061",
+        "addressCountry":"IN"
+      },
+      "geo":{"@type":"GeoCoordinates","latitude":12.980331,"longitude":80.188991},
+      "openingHoursSpecification":[
+        {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"23:30"},
+        {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59","description":"24x7 calls and messages"}
+      ]
+    },
+    {
+      "@type":"Service",
+      "name":"BSNL Bharat Fiber Broadband",
+      "serviceType":"Fiber Broadband Internet",
+      "provider":{"@id":"#localbusiness"},
+      "areaServed":"Chennai"
+    }
   ]
 }
 </script>
@@ -28,18 +70,15 @@
   --surface:#FFFFFF;
   --border:#E2E8F0;
   --text:#1E293B;
-  --dim:#475569;             
-  
-  --primary:#003399;         
+  --dim:#475569;
+  --primary:#003399;
   --primary-dark:#002a7a;
   --primary-light:#EEF2FF;
-  --primary-mid:#1E40AF;     
-  
-  --accent:#FF6600;          
-  --amber:#F59E0B;           
-  --green:#10B981;           
-  --danger:#dc2626;          
-
+  --primary-mid:#1E40AF;
+  --accent:#FF6600;
+  --amber:#F59E0B;
+  --green:#10B981;
+  --danger:#dc2626;
   --radius:20px;
   --shadow-sm:0 2px 10px rgba(0,0,0,.03);
   --shadow-md:0 10px 30px rgba(0,0,0,.06);
@@ -48,6 +87,9 @@
 body{background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:0}
 img{max-width:100%;display:block}
 a{text-decoration:none}
+
+/* FIX #26: scroll margin for anchored sections under sticky header/nav */
+[id]{scroll-margin-top:110px}
 
 /* ============ SKIP LINK ============ */
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:12px 20px;z-index:9999;font-weight:700;border-radius:0 0 10px 0;}
@@ -125,6 +167,10 @@ a{text-decoration:none}
 .install-form button:hover{transform:translateY(-1px)}
 .install-form button:disabled{opacity:0.7;cursor:wait;transform:none;}
 
+/* FIX #5: addon context note under dropdown */
+#addonNote{font-size:.78rem;color:var(--primary);background:var(--primary-light);border-radius:8px;padding:8px 12px;margin-top:4px;display:none;}
+#addonNote.show{display:block;}
+
 /* ============ TABS ============ */
 .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
 .tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--dim);padding:11px 22px;border-radius:30px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;font-family:inherit;}
@@ -139,6 +185,8 @@ a{text-decoration:none}
 .plan-category.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;align-items:stretch;}
 
 .plan-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative;display:flex;flex-direction:column;height:100%;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;}
+/* FIX #23: keyboard focus indicator */
+.plan-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .plan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary)}
 
 .plan-card.selected{border-color:var(--green)!important;box-shadow:0 0 0 2px var(--green);background:#F0FDF4}
@@ -291,7 +339,7 @@ a{text-decoration:none}
 @media(max-width:768px){
   .mobile-bar{display:flex}
   body{padding-bottom:80px}
-  
+
   .checkout-bar { bottom: 64px; padding: 12px 16px; }
   .checkout-info { display: flex; flex-direction: column; line-height: 1.2; }
   .checkout-label { font-size: 0.75rem; margin-bottom: 2px; }
@@ -310,7 +358,7 @@ a{text-decoration:none}
   .header img{height:34px}
   .nav-links{justify-content:flex-start;padding-bottom:4px}
   .location-card{padding:24px}
-  
+
   .modal-content{position:fixed;bottom:0;left:0;right:0;border-radius:20px 20px 0 0;max-width:100%;animation:slideUp .3s ease;}
   @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 }
@@ -342,7 +390,8 @@ a{text-decoration:none}
   </ul>
 </nav>
 
-<main id="main">
+<!-- FIX #27: tabindex="-1" on main for skip-link focus -->
+<main id="main" tabindex="-1">
 
 <section id="home" class="hero">
   <div class="hero-content">
@@ -368,6 +417,7 @@ a{text-decoration:none}
       <select id="planSelect" onchange="onPlanDropdownChange()">
         <option value="">Choose your plan — optional</option>
       </select>
+      <span id="addonNote"></span>
     </label>
 
     <label>
@@ -377,7 +427,8 @@ a{text-decoration:none}
 
     <label>
       <span class="label-text">Mobile Number <span class="req">*</span></span>
-      <input id="userPhone" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required>
+      <!-- FIX #36: pattern for native validation -->
+      <input id="userPhone" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" required>
       <span class="helper">We'll WhatsApp the feasibility check here.</span>
     </label>
 
@@ -408,7 +459,7 @@ a{text-decoration:none}
   </div>
 
   <div id="tab-internet" class="plan-category active">
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-basic', event)" id="card-fibre-basic">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-basic', event)" onkeydown="cardKeyHandler(event,'fibre-basic')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-basic">
       <span class="tag">Best Value</span>
       <h3>Fibre Basic</h3>
       <span class="speed-badge">60 Mbps</span>
@@ -421,7 +472,7 @@ a{text-decoration:none}
       <button type="button" class="btn-plan" id="btn-fibre-basic">Select Plan</button>
     </article>
 
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-plus', event)" id="card-fibre-plus">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-plus', event)" onkeydown="cardKeyHandler(event,'fibre-plus')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-plus">
       <span class="tag">Most Popular</span>
       <h3>Fibre Basic Plus</h3>
       <span class="speed-badge">100 Mbps</span>
@@ -434,7 +485,7 @@ a{text-decoration:none}
       <button type="button" class="btn-plan" id="btn-fibre-plus">Select Plan</button>
     </article>
 
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-advance', event)" id="card-fibre-advance">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-advance', event)" onkeydown="cardKeyHandler(event,'fibre-advance')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-advance">
       <h3>Fibre Value Adv</h3>
       <span class="speed-badge">200 Mbps</span>
       <div class="price">₹899 <small>/month</small></div>
@@ -475,7 +526,7 @@ a{text-decoration:none}
   </div>
 
   <div id="tab-ott" class="plan-category">
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-lite', event)" id="card-fibre-lite">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-lite', event)" onkeydown="cardKeyHandler(event,'fibre-lite')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-lite">
       <h3>Fibre Lite OTT</h3>
       <span class="speed-badge">60 Mbps</span>
       <div class="price">₹549 <small>/month</small></div>
@@ -487,7 +538,7 @@ a{text-decoration:none}
       <button type="button" class="btn-plan" id="btn-fibre-lite">Select Plan</button>
     </article>
 
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-smart', event)" id="card-fibre-smart">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-smart', event)" onkeydown="cardKeyHandler(event,'fibre-smart')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-smart">
       <span class="tag">Most Popular</span>
       <h3>Fibre Smart OTT</h3>
       <span class="speed-badge">100 Mbps</span>
@@ -500,7 +551,7 @@ a{text-decoration:none}
       <button type="button" class="btn-plan" id="btn-fibre-smart">Select Plan</button>
     </article>
 
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-super', event)" id="card-fibre-super">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-super', event)" onkeydown="cardKeyHandler(event,'fibre-super')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-super">
       <h3>Fibre Super Max</h3>
       <span class="speed-badge">200 Mbps</span>
       <div class="price">₹1199 <small>/month</small></div>
@@ -514,7 +565,7 @@ a{text-decoration:none}
   </div>
 
   <div id="tab-quarterly" class="plan-category">
-    <article class="plan-card" onclick="selectPlanFromCard('fibre-entry', event)" id="card-fibre-entry">
+    <article class="plan-card" onclick="selectPlanFromCard('fibre-entry', event)" onkeydown="cardKeyHandler(event,'fibre-entry')" tabindex="0" role="button" aria-pressed="false" id="card-fibre-entry">
       <h3>Fibre Entry</h3>
       <span class="speed-badge">25 Mbps</span>
       <div class="price">₹999 <small>/quarter</small></div>
@@ -526,7 +577,7 @@ a{text-decoration:none}
       <button type="button" class="btn-plan" id="btn-fibre-entry">Select Plan</button>
     </article>
 
-    <article class="plan-card" onclick="selectPlanFromCard('ghar-wifi', event)" id="card-ghar-wifi">
+    <article class="plan-card" onclick="selectPlanFromCard('ghar-wifi', event)" onkeydown="cardKeyHandler(event,'ghar-wifi')" tabindex="0" role="button" aria-pressed="false" id="card-ghar-wifi">
       <h3>Ghar Ka WiFi</h3>
       <span class="speed-badge">40 Mbps</span>
       <div class="price">₹1197 <small>/quarter</small></div>
@@ -592,7 +643,7 @@ a{text-decoration:none}
   <div class="section-header"><h2>Frequently Asked Questions</h2></div>
   <details>
     <summary>How do I check broadband availability in Nanganallur?</summary>
-    <p>Send your street, apartment name, or Google Maps pin on WhatsApp to <a href="https://wa.me/919447072230">+91 94470 72230</a>. Our team checks fiber feasibility for your exact address before confirming installation.</p>
+    <p>Send your street, apartment name, or Google Maps pin on WhatsApp to <a href="https://wa.me/919447072230" target="_blank" rel="noopener">+91 94470 72230</a>. Our team checks fiber feasibility for your exact address before confirming installation.</p>
   </details>
   <details>
     <summary>How long does installation take?</summary>
@@ -644,7 +695,8 @@ a{text-decoration:none}
 <div id="checkoutBar" class="checkout-bar">
   <div class="checkout-info">
     <span class="checkout-label">Selected:</span>
-    <strong id="checkoutPlanName">None</strong>
+    <!-- FIX #22: aria-live for screen reader announcements -->
+    <strong id="checkoutPlanName" aria-live="polite">None</strong>
   </div>
   <button class="checkout-btn" onclick="scrollToForm()">Proceed to Book →</button>
 </div>
@@ -666,7 +718,7 @@ a{text-decoration:none}
     <h2 id="popupTitle">Looking for something specific?</h2>
     <p>We're just a message away. Share your query for personalised assistance.</p>
     <input type="text" id="popupName" class="modal-input" placeholder="Enter your Name">
-    <input type="tel" id="popupPhone" class="modal-input" placeholder="10-digit Mobile Number" maxlength="10" inputmode="numeric">
+    <input type="tel" id="popupPhone" class="modal-input" placeholder="10-digit Mobile Number" maxlength="10" inputmode="numeric" pattern="[0-9]{10}">
     <button class="modal-submit" onclick="submitPopup()">Submit</button>
   </div>
 </div>
@@ -711,32 +763,54 @@ document.addEventListener("DOMContentLoaded", () => {
   populatePlanDropdown();
   renderTestimonials();
   detectLocation();
-  
-  // Show popup after 7 seconds ONLY if they haven't submitted it yet
+
+  // FIX #9: consistent localStorage flag (still stores "true" string, checked truthy)
   const hasSubmittedPopup = localStorage.getItem("bsnlPopupSubmitted");
   if (!hasSubmittedPopup) {
     setTimeout(openPopup, 7000);
   }
 });
 
+/* FIX #23: keyboard handler for plan cards */
+function cardKeyHandler(ev, planId){
+  if (ev.key === "Enter" || ev.key === " "){
+    ev.preventDefault();
+    selectPlanFromCard(planId, ev);
+  }
+}
+
+/* FIX #5: show/hide addon note under dropdown */
+function updateAddonNote(){
+  const note = document.getElementById("addonNote");
+  if (!note) return;
+  if (selectedAddon){
+    const addon = plansData.find(p => p.id === selectedAddon);
+    note.textContent = `OTT add-on selected: ${addon.name} (+₹${addon.base}/mo)`;
+    note.classList.add("show");
+  } else {
+    note.textContent = "";
+    note.classList.remove("show");
+  }
+}
+
 function updateCheckoutBar() {
   const bar = document.getElementById("checkoutBar");
   const planNameLabel = document.getElementById("checkoutPlanName");
-  
+
   let text = "None";
-  
+
   if (selectedPlanId) {
     const plan = plansData.find(p => p.id === selectedPlanId);
     if (plan) text = plan.name;
-    
+
     if (selectedAddon) {
       const addon = plansData.find(p => p.id === selectedAddon);
       if (addon) text += ` + ${addon.name.replace(" Bundle", "")}`;
     }
   }
-  
+
   planNameLabel.textContent = text;
-  
+
   if (selectedPlanId) {
     bar.classList.add("show");
   } else {
@@ -762,9 +836,14 @@ function selectPlanFromCard(planId, ev){
   const plan = plansData.find(p => p.id === planId);
   if (!plan) return;
 
+  /* FIX #3: reset duration when deselecting */
   if (selectedPlanId === planId){
     selectedPlanId = null;
-    document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+    currentDuration = "monthly";
+    document.querySelectorAll(".plan-card").forEach(c => {
+      c.classList.remove("selected");
+      c.setAttribute("aria-pressed", "false");
+    });
     document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
     document.getElementById("planSelect").value = "";
     updateCheckoutBar();
@@ -774,12 +853,16 @@ function selectPlanFromCard(planId, ev){
   currentDuration = plan.qOnly ? "quarterly" : "monthly";
   selectedPlanId = planId;
 
-  document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
+  document.querySelectorAll(".plan-card").forEach(c => {
+    c.classList.remove("selected");
+    c.setAttribute("aria-pressed", "false");
+  });
   document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
 
-  const card = ev ? ev.currentTarget : document.getElementById("card-" + planId);
+  const card = ev && ev.currentTarget ? ev.currentTarget : document.getElementById("card-" + planId);
   if (card){
     card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
     const btn = card.querySelector(".btn-plan");
     if (btn) btn.textContent = "Selected ✓";
   }
@@ -793,24 +876,26 @@ function selectAddonBundle(addonId){
   if (selectedAddon === addonId){
     selectedAddon = null;
     document.getElementById("card-" + addonId).classList.remove("selected");
+    updateAddonNote();
     updateCheckoutBar();
     return;
   }
   document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
   selectedAddon = addonId;
   document.getElementById("card-" + addonId).classList.add("selected");
+  updateAddonNote();
   updateCheckoutBar();
 }
 
+/* FIX #33: removed dead 0.92 quarterly discount code; addons are monthly only */
 function getPlanPrice(plan){
+  if (plan.isAddon){
+    return plan.base; // addons are monthly
+  }
   if (plan.base === null){
     return currentDuration === "quarterly" ? plan.qPrice : null;
   }
-  switch (currentDuration){
-    case "monthly":   return plan.base;
-    case "quarterly": return Math.round(plan.base * 3 * 0.92);
-    default:          return plan.base;
-  }
+  return currentDuration === "quarterly" ? Math.round(plan.base * 3) : plan.base;
 }
 
 function getPriceLabel(){
@@ -830,19 +915,49 @@ function populatePlanDropdown(){
     if (selectedPlanId === plan.id) opt.selected = true;
     sel.appendChild(opt);
   });
+  updateAddonNote();
 }
 
+/* FIX #4: sync card selection when plan chosen from dropdown */
 function onPlanDropdownChange(){
   const val = document.getElementById("planSelect").value;
-  if (!val){ selectedPlanId = null; updateCheckoutBar(); return; }
+
+  // Clear visual selection first
+  document.querySelectorAll(".plan-card").forEach(c => {
+    c.classList.remove("selected");
+    c.setAttribute("aria-pressed", "false");
+  });
+  document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
+
+  if (!val){
+    selectedPlanId = null;
+    currentDuration = "monthly";
+    updateCheckoutBar();
+    return;
+  }
+
   const plan = plansData.find(p => p.id === val);
   if (!plan) return;
+
   if (plan.qOnly && currentDuration !== "quarterly") currentDuration = "quarterly";
+  else if (!plan.qOnly) currentDuration = "monthly";
+
   selectedPlanId = val;
+
+  const card = document.getElementById("card-" + val);
+  if (card){
+    card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
+    const btn = card.querySelector(".btn-plan");
+    if (btn) btn.textContent = "Selected ✓";
+  }
+
   populatePlanDropdown();
   updateCheckoutBar();
 }
 
+/* FIX #6: safer geolocation — Nominatim without User-Agent may be blocked.
+   We keep the reverse-geocode attempt but fall back gracefully and quickly. */
 function detectLocation(){
   const input = document.getElementById("userArea");
   if (!navigator.geolocation){ input.value = "Nanganallur, Chennai"; return; }
@@ -850,14 +965,22 @@ function detectLocation(){
     pos => {
       userLat = pos.coords.latitude;
       userLng = pos.coords.longitude;
-      
-      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLng}`)
+
+      // Add AbortController for timeout safety
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLng}`, {
+        signal: controller.signal,
+        headers: { "Accept": "application/json" }
+      })
         .then(r => r.json())
         .then(d => {
           const s = d.address?.suburb || d.address?.neighbourhood || d.address?.city_district || d.address?.city || "";
           input.value = s ? `${s}, Chennai` : "Nanganallur, Chennai";
         })
-        .catch(() => input.value = "Nanganallur, Chennai");
+        .catch(() => input.value = "Nanganallur, Chennai")
+        .finally(() => clearTimeout(timeoutId));
     },
     () => input.value = "Nanganallur, Chennai",
     { timeout: 8000 }
@@ -875,6 +998,26 @@ function renderTestimonials(){
   `).join("");
 }
 
+/* FIX #18: open WhatsApp synchronously to avoid popup blockers */
+function openWhatsApp(msg){
+  const url = `https://wa.me/919447072230?text=${msg}`;
+  // Synchronous open — must be called from user-gesture context (form submit)
+  const win = window.open(url, "_blank");
+  if (!win){
+    // Popup blocked — fallback to same-tab navigation
+    window.location.href = url;
+  }
+}
+
+function buildWaMessage(name, phone, area, planName, addonName){
+  return `Hi, I want a BSNL Fiber connection.%0A%0A`
+    + `Name: ${encodeURIComponent(name)}%0A`
+    + `Phone: ${phone}%0A`
+    + `Area: ${encodeURIComponent(area)}%0A`
+    + `Plan: ${encodeURIComponent(planName)}%0A`
+    + `OTT Add-on: ${encodeURIComponent(addonName)}`;
+}
+
 /* ============================================================
    MAIN FORM SUBMISSION
    ============================================================ */
@@ -883,7 +1026,7 @@ function submitForm(){
   const phone = document.getElementById("userPhone").value.trim();
   const area  = document.getElementById("userArea").value.trim();
   const plan  = document.getElementById("planSelect").value;
-  
+
   const submitBtn = document.querySelector('.install-form button[type="submit"]');
   const originalBtnText = submitBtn.innerHTML;
 
@@ -917,47 +1060,39 @@ function submitForm(){
   submitBtn.innerHTML = "Saving...";
   submitBtn.disabled = true;
 
+  // FIX #18: open WhatsApp synchronously BEFORE async fetch
+  const waMsg = buildWaMessage(name, phone, area, planName, addonName);
+  openWhatsApp(waMsg);
+
   fetch(GOOGLE_SCRIPT_URL, {
     method: "POST",
-    mode: "no-cors", 
+    mode: "no-cors",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded"
     },
     body: formData.toString()
   })
   .then(() => {
-    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
-      + `Name: ${encodeURIComponent(name)}%0A`
-      + `Phone: ${phone}%0A`
-      + `Area: ${encodeURIComponent(area)}%0A`
-      + `Plan: ${encodeURIComponent(planName)}%0A`
-      + `OTT Add-on: ${encodeURIComponent(addonName)}`;
-
-    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
-    
-    document.querySelector('.install-form').reset();
-    
-    selectedPlanId = null;
-    selectedAddon = null;
-    document.querySelectorAll(".plan-card").forEach(c => c.classList.remove("selected"));
-    document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
-    document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
-    document.getElementById("checkoutBar").classList.remove("show");
-    
-    submitBtn.innerHTML = originalBtnText;
-    submitBtn.disabled = false;
+    // (popup already opened above)
   })
   .catch((error) => {
     console.error("Error saving to sheet:", error);
-    alert("There was an issue saving your details, but we will still connect you on WhatsApp.");
-    
-    const msg = `Hi, I want a BSNL Fiber connection.%0A%0A`
-      + `Name: ${encodeURIComponent(name)}%0A`
-      + `Phone: ${phone}%0A`
-      + `Area: ${encodeURIComponent(area)}%0A`
-      + `Plan: ${encodeURIComponent(planName)}%0A`
-      + `OTT Add-on: ${encodeURIComponent(addonName)}`;
-    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
+    // WhatsApp already opened; just log
+  })
+  .finally(() => {
+    document.querySelector('.install-form').reset();
+
+    selectedPlanId = null;
+    selectedAddon   = null;
+    currentDuration = "monthly";
+    document.querySelectorAll(".plan-card").forEach(c => {
+      c.classList.remove("selected");
+      c.setAttribute("aria-pressed", "false");
+    });
+    document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
+    document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
+    document.getElementById("checkoutBar").classList.remove("show");
+    updateAddonNote();
 
     submitBtn.innerHTML = originalBtnText;
     submitBtn.disabled = false;
@@ -971,8 +1106,8 @@ function openPopup(){
   document.getElementById("leadPopup").classList.add("open");
 }
 
-function closePopup(){ 
-  document.getElementById("leadPopup").classList.remove("open"); 
+function closePopup(){
+  document.getElementById("leadPopup").classList.remove("open");
 }
 
 function submitPopup(){
@@ -1002,6 +1137,10 @@ function submitPopup(){
   submitBtn.innerHTML = "Saving...";
   submitBtn.disabled = true;
 
+  // FIX #18: open WhatsApp synchronously before async fetch
+  const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
+  openWhatsApp(msg);
+
   fetch(GOOGLE_SCRIPT_URL, {
     method: "POST",
     mode: "no-cors",
@@ -1009,23 +1148,13 @@ function submitPopup(){
     body: formData.toString()
   })
   .then(() => {
-    // Only after a successful submission, block future popups
     localStorage.setItem("bsnlPopupSubmitted", "true");
-
-    const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
-    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
-    
+  })
+  .catch(() => { /* WhatsApp already opened */ })
+  .finally(() => {
     closePopup();
     document.getElementById("popupName").value = "";
     document.getElementById("popupPhone").value = "";
-    submitBtn.innerHTML = originalBtnText;
-    submitBtn.disabled = false;
-  })
-  .catch(() => {
-    const msg = `Hi, I have a query.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}`;
-    window.open(`https://wa.me/919447072230?text=${msg}`, "_blank");
-    
-    closePopup();
     submitBtn.innerHTML = originalBtnText;
     submitBtn.disabled = false;
   });
