@@ -167,10 +167,6 @@ a{text-decoration:none}
 .install-form button:hover{transform:translateY(-1px)}
 .install-form button:disabled{opacity:0.7;cursor:wait;transform:none;}
 
-/* FIX #5: addon context note under dropdown */
-#addonNote{font-size:.78rem;color:var(--primary);background:var(--primary-light);border-radius:8px;padding:8px 12px;margin-top:4px;display:none;}
-#addonNote.show{display:block;}
-
 /* ============ TABS ============ */
 .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
 .tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--dim);padding:11px 22px;border-radius:30px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;font-family:inherit;}
@@ -204,20 +200,6 @@ a{text-decoration:none}
 .features li::before{content:"✓";color:var(--green);font-weight:800}
 .btn-plan{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:12px;width:100%;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;font-family:inherit;}
 .plan-card:hover .btn-plan,.plan-card.selected .btn-plan{background:var(--primary);color:#fff;border-color:var(--primary)}
-
-/* ============ OTT ADD-ONS ============ */
-.addon-wrapper{grid-column:1/-1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-top:10px;box-shadow:var(--shadow-sm);}
-.addon-wrapper h3{color:var(--primary);font-size:1.15rem;margin-bottom:6px}
-.addon-wrapper > p{color:var(--dim);font-size:.9rem;margin-bottom:20px}
-.addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.addon-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;position:relative;}
-.addon-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
-.addon-card.selected{border:2px solid var(--green)!important;background:#F0FDF4}
-.addon-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
-.addon-row h4{font-size:.98rem;font-weight:800}
-.addon-badge{color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;white-space:nowrap}
-.addon-price{font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:6px}
-.addon-apps{font-size:.78rem;color:var(--dim);line-height:1.4}
 
 /* ============ WHY US ============ */
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -417,7 +399,6 @@ a{text-decoration:none}
       <select id="planSelect" onchange="onPlanDropdownChange()">
         <option value="">Choose your plan — optional</option>
       </select>
-      <span id="addonNote"></span>
     </label>
 
     <label>
@@ -496,33 +477,6 @@ a{text-decoration:none}
       </ul>
       <button type="button" class="btn-plan" id="btn-fibre-advance">Select Plan</button>
     </article>
-
-    <div class="addon-wrapper">
-      <h3>🎬 Optional: Add OTT Bundle</h3>
-      <p>Select an optional OTT bundle to add to your internet plan.</p>
-      <div class="addon-grid">
-        <div class="addon-card" id="card-ott-basic" onclick="selectAddonBundle('ott-basic')" style="border-top:4px solid #10B981">
-          <div class="addon-row"><h4>Basic Bundle</h4><span class="addon-badge" style="background:#10B981">17 OTTs</span></div>
-          <div class="addon-price">+₹159/mo</div>
-          <p class="addon-apps">Sun Nxt, Zee5, Sony LIV, Hungama, Playflix + 12 more…</p>
-        </div>
-        <div class="addon-card" id="card-ott-premium" onclick="selectAddonBundle('ott-premium')" style="border-top:4px solid #3B82F6">
-          <div class="addon-row"><h4>Premium Bundle</h4><span class="addon-badge" style="background:#3B82F6">18 OTTs</span></div>
-          <div class="addon-price">+₹224/mo</div>
-          <p class="addon-apps">JioHotstar, Sun Nxt, Zee5, Sony LIV + 14 more…</p>
-        </div>
-        <div class="addon-card" id="card-ott-elite" onclick="selectAddonBundle('ott-elite')" style="border-top:4px solid #1E40AF">
-          <div class="addon-row"><h4>Elite Bundle</h4><span class="addon-badge" style="background:#1E40AF">19 OTTs</span></div>
-          <div class="addon-price">+₹248/mo</div>
-          <p class="addon-apps">Prime Video, JioHotstar, Sun Nxt, Zee5 + 15 more…</p>
-        </div>
-        <div class="addon-card" id="card-ott-ultra" onclick="selectAddonBundle('ott-ultra')" style="border-top:4px solid #F59E0B">
-          <div class="addon-row"><h4>Ultra Bundle</h4><span class="addon-badge" style="background:#F59E0B">25 OTTs</span></div>
-          <div class="addon-price">+₹289/mo</div>
-          <p class="addon-apps">Prime Video, JioHotstar, Manorama Max, Chaupal + 21 more…</p>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div id="tab-ott" class="plan-category">
@@ -737,11 +691,7 @@ const plansData = [
   { id:"fibre-plus",     name:"Fibre Basic Plus",  speed:"100 Mbps", base:599,  tokens:0 },
   { id:"fibre-smart",    name:"Fibre Smart OTT",   speed:"100 Mbps", base:699,  tokens:10 },
   { id:"fibre-advance",  name:"Fibre Value Adv",   speed:"200 Mbps", base:899,  tokens:0 },
-  { id:"fibre-super",    name:"Fibre Super Max",   speed:"200 Mbps", base:1199, tokens:30 },
-  { id:"ott-basic",      name:"Basic OTT Bundle",  speed:"17 Apps",  base:159,  tokens:0, isAddon:true },
-  { id:"ott-premium",    name:"Premium OTT Bundle",speed:"18 Apps",  base:224,  tokens:0, isAddon:true },
-  { id:"ott-elite",      name:"Elite OTT Bundle",  speed:"19 Apps",  base:248,  tokens:0, isAddon:true },
-  { id:"ott-ultra",      name:"Ultra OTT Bundle",  speed:"25 Apps",  base:289,  tokens:0, isAddon:true }
+  { id:"fibre-super",    name:"Fibre Super Max",   speed:"200 Mbps", base:1199, tokens:30 }
 ];
 
 const testimonialsData = [
@@ -755,7 +705,6 @@ const testimonialsData = [
 
 let currentDuration = "monthly";
 let selectedPlanId  = null;
-let selectedAddon   = null;
 let userLat = "";
 let userLng = "";
 
@@ -779,20 +728,6 @@ function cardKeyHandler(ev, planId){
   }
 }
 
-/* FIX #5: show/hide addon note under dropdown */
-function updateAddonNote(){
-  const note = document.getElementById("addonNote");
-  if (!note) return;
-  if (selectedAddon){
-    const addon = plansData.find(p => p.id === selectedAddon);
-    note.textContent = `OTT add-on selected: ${addon.name} (+₹${addon.base}/mo)`;
-    note.classList.add("show");
-  } else {
-    note.textContent = "";
-    note.classList.remove("show");
-  }
-}
-
 function updateCheckoutBar() {
   const bar = document.getElementById("checkoutBar");
   const planNameLabel = document.getElementById("checkoutPlanName");
@@ -802,11 +737,6 @@ function updateCheckoutBar() {
   if (selectedPlanId) {
     const plan = plansData.find(p => p.id === selectedPlanId);
     if (plan) text = plan.name;
-
-    if (selectedAddon) {
-      const addon = plansData.find(p => p.id === selectedAddon);
-      if (addon) text += ` + ${addon.name.replace(" Bundle", "")}`;
-    }
   }
 
   planNameLabel.textContent = text;
@@ -872,26 +802,8 @@ function selectPlanFromCard(planId, ev){
   updateCheckoutBar();
 }
 
-function selectAddonBundle(addonId){
-  if (selectedAddon === addonId){
-    selectedAddon = null;
-    document.getElementById("card-" + addonId).classList.remove("selected");
-    updateAddonNote();
-    updateCheckoutBar();
-    return;
-  }
-  document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
-  selectedAddon = addonId;
-  document.getElementById("card-" + addonId).classList.add("selected");
-  updateAddonNote();
-  updateCheckoutBar();
-}
-
-/* FIX #33: removed dead 0.92 quarterly discount code; addons are monthly only */
+/* FIX #33: removed dead 0.92 quarterly discount code */
 function getPlanPrice(plan){
-  if (plan.isAddon){
-    return plan.base; // addons are monthly
-  }
   if (plan.base === null){
     return currentDuration === "quarterly" ? plan.qPrice : null;
   }
@@ -906,7 +818,6 @@ function populatePlanDropdown(){
   const sel = document.getElementById("planSelect");
   sel.innerHTML = '<option value="">Choose your plan — optional</option>';
   plansData.forEach(plan => {
-    if (plan.isAddon) return;
     const price = getPlanPrice(plan);
     if (price === null) return;
     const opt = document.createElement("option");
@@ -915,7 +826,6 @@ function populatePlanDropdown(){
     if (selectedPlanId === plan.id) opt.selected = true;
     sel.appendChild(opt);
   });
-  updateAddonNote();
 }
 
 /* FIX #4: sync card selection when plan chosen from dropdown */
@@ -1009,13 +919,12 @@ function openWhatsApp(msg){
   }
 }
 
-function buildWaMessage(name, phone, area, planName, addonName){
+function buildWaMessage(name, phone, area, planName){
   return `Hi, I want a BSNL Fiber connection.%0A%0A`
     + `Name: ${encodeURIComponent(name)}%0A`
     + `Phone: ${phone}%0A`
     + `Area: ${encodeURIComponent(area)}%0A`
-    + `Plan: ${encodeURIComponent(planName)}%0A`
-    + `OTT Add-on: ${encodeURIComponent(addonName)}`;
+    + `Plan: ${encodeURIComponent(planName)}`;
 }
 
 /* ============================================================
@@ -1042,7 +951,6 @@ function submitForm(){
   const planObj = plansData.find(p => p.id === plan);
   const planName = planObj ? planObj.name : "Not selected";
   const planPrice = planObj ? getPlanPrice(planObj) : "";
-  const addonName = selectedAddon ? (plansData.find(p => p.id === selectedAddon)?.name || selectedAddon) : "None";
 
   const formData = new URLSearchParams();
   formData.append("token", "bsnl-nanganallur-2024");
@@ -1053,7 +961,6 @@ function submitForm(){
   formData.append("plan", planName);
   formData.append("duration", currentDuration);
   formData.append("price", planPrice || "");
-  formData.append("ott", addonName);
   formData.append("lat", userLat);
   formData.append("lng", userLng);
 
@@ -1061,7 +968,7 @@ function submitForm(){
   submitBtn.disabled = true;
 
   // FIX #18: open WhatsApp synchronously BEFORE async fetch
-  const waMsg = buildWaMessage(name, phone, area, planName, addonName);
+  const waMsg = buildWaMessage(name, phone, area, planName);
   openWhatsApp(waMsg);
 
   fetch(GOOGLE_SCRIPT_URL, {
@@ -1083,16 +990,13 @@ function submitForm(){
     document.querySelector('.install-form').reset();
 
     selectedPlanId = null;
-    selectedAddon   = null;
     currentDuration = "monthly";
     document.querySelectorAll(".plan-card").forEach(c => {
       c.classList.remove("selected");
       c.setAttribute("aria-pressed", "false");
     });
     document.querySelectorAll(".btn-plan").forEach(b => b.textContent = "Select Plan");
-    document.querySelectorAll(".addon-card").forEach(c => c.classList.remove("selected"));
     document.getElementById("checkoutBar").classList.remove("show");
-    updateAddonNote();
 
     submitBtn.innerHTML = originalBtnText;
     submitBtn.disabled = false;
@@ -1130,7 +1034,6 @@ function submitPopup(){
   formData.append("plan", "None");
   formData.append("duration", "");
   formData.append("price", "");
-  formData.append("ott", "None");
   formData.append("lat", userLat);
   formData.append("lng", userLng);
 
